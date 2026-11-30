@@ -5,13 +5,25 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ProductsService;
+use App\Service\TeamService;
 
 class PageController extends AbstractController
 {
+    private $productsService;
+    private $teamService;
+    public function __construct(ProductsService $productsService, TeamService $teamService)
+    {
+        // Automáticamente, Symfony sirve estos dos servicios
+        $this->productsService = $productsService;
+        $this->teamService = $teamService;
+    }
+        
     #[Route('/', name: 'index')]
     public function index(): Response
     {
-        return $this->render('page/index.html.twig');
+        $team = $this->TeamService->getTeam();
+        return $this->render('page/index.html.twig', compact('team'));
     }
 
     #[Route('/about', name: 'about')]
