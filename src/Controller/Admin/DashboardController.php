@@ -23,7 +23,6 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        // Añadimos al menú el enlace al crud de Team
         yield MenuItem::linkToCrud('Team', 'fas fa-list', Team::class);        
     }
 }
